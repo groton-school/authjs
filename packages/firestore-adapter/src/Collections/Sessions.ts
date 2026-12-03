@@ -1,14 +1,18 @@
 import { Adapter, AdapterSession } from '@auth/core/adapters';
 import { Collection, CollectionOptions } from '@battis/lazy-firestore';
 import { DateConverter } from '@battis/lazy-firestore/converters/Date';
-import { users } from './Users.js';
+import { UsersAdapterImplementation } from './Users.js';
 
-type SessionsAdapterTemplate = {
+type SessionsAdapterImplementation = {
   createSession: NonNullable<Adapter['createSession']>;
   getSessionAndUser: NonNullable<Adapter['getSessionAndUser']>;
   updateSession: NonNullable<Adapter['updateSession']>;
   deleteSession: NonNullable<Adapter['deleteSession']>;
 };
+
+interface Options extends CollectionOptions {
+  users: UsersAdapterImplementation;
+}
 
 export class Sessions extends Collection<AdapterSession> {
   public static readonly DEFAULT = { path: 'sessions' };
@@ -20,24 +24,21 @@ export class Sessions extends Collection<AdapterSession> {
   }
 }
 
-export function SessionsAdapter(
-  {
-    path = Sessions.DEFAULT.path,
-    ...options
-  }: CollectionOptions = Sessions.DEFAULT
-) {
+export function SessionsAdapter({
+  path = Sessions.DEFAULT.path,
+  users,
+  ...options
+}: Options) {
   const sessions = new Sessions({ path, ...options });
   return {
-    createSession: async (session: AdapterSession): Promise<AdapterSession> => {
-      console.log(JSON.stringify({ session }, null, 2));
-      return (
+    createSession: async (session: AdapterSession): Promise<AdapterSession> =>
+      (
         await sessions.create({
           id: session.sessionToken,
           data: session,
           strict: true
         })
-      ).data;
-    },
+      ).data,
     getSessionAndUser: async (id: string) => {
       const session = (
         await sessions.read({
@@ -46,8 +47,7 @@ export function SessionsAdapter(
         })
       ).data;
       if (session) {
-        const user = (await users().read({ id: session.userId, strict: false }))
-          .data;
+        const user = await users.getUser(session.userId);
         if (user) {
           return { session, user };
         }
@@ -71,5 +71,5 @@ export function SessionsAdapter(
           strict: false
         })
       ).data
-  } satisfies SessionsAdapterTemplate;
+  } satisfies SessionsAdapterImplementation;
 }

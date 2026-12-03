@@ -2,7 +2,7 @@ import { Adapter, AdapterUser } from '@auth/core/adapters';
 import { Collection, CollectionOptions } from '@battis/lazy-firestore';
 import { requireUnique } from '@battis/lazy-firestore/directives/requireUnique';
 
-type UsersAdapterTemplate = {
+export type UsersAdapterImplementation = {
   createUser: NonNullable<Adapter['createUser']>;
   getUser: NonNullable<Adapter['getUser']>;
   getUserByEmail: NonNullable<Adapter['getUserByEmail']>;
@@ -25,22 +25,14 @@ export class Users extends Collection<AdapterUser> {
   }
 }
 
-let _users: Users | undefined = undefined;
-export function users() {
-  if (_users) {
-    return _users;
-  }
-  throw new Error('Users collection not initialized');
-}
-
 export function UsersAdapter(
   { path = Users.DEFAULT.path, ...options }: CollectionOptions = Users.DEFAULT
 ) {
-  _users = new Users({ path, ...options });
+  const users = new Users({ path, ...options });
   return {
     createUser: async (user: AdapterUser): Promise<AdapterUser> =>
       (
-        await users().create({
+        await users.create({
           data: user,
           id: user.id,
           query: (ref) => ref.where('email', '==', user.email),
@@ -49,7 +41,7 @@ export function UsersAdapter(
       ).data,
     getUser: async (id: string): Promise<AdapterUser | null> => {
       return (
-        await users().read({
+        await users.read({
           id,
           strict: false
         })
@@ -57,7 +49,7 @@ export function UsersAdapter(
     },
     getUserByEmail: async (email: string): Promise<AdapterUser | null> => {
       return requireUnique({
-        list: await users().list({
+        list: await users.list({
           query: (ref) => ref.where('email', '==', email),
           strict: false
         }),
@@ -68,7 +60,7 @@ export function UsersAdapter(
       user: Partial<AdapterUser> & Pick<AdapterUser, 'id'>
     ): Promise<AdapterUser> =>
       (
-        await users().update({
+        await users.update({
           id: user.id,
           patch: user,
           strict: true
@@ -76,10 +68,13 @@ export function UsersAdapter(
       ).data,
     deleteUser: async (id: string): Promise<AdapterUser | null> =>
       (
-        await users().delete({
+        await users.delete({
           id,
           strict: false
         })
-      ).data
-  } satisfies UsersAdapterTemplate;
+      ).data,
+    db: users.db
+  } satisfies UsersAdapterImplementation & {
+    db: Collection<AdapterUser>['db'];
+  };
 }

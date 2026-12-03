@@ -2,32 +2,34 @@ import { Adapter, AdapterAccount, AdapterUser } from '@auth/core/adapters';
 import { Collection, CollectionOptions } from '@battis/lazy-firestore';
 import { EncryptedString } from '@battis/lazy-firestore/converters/EncryptedString';
 import { requireUnique } from '@battis/lazy-firestore/directives/requireUnique';
-import { CollectionReference } from '@google-cloud/firestore';
-import { users } from './Users.js';
+import { QueryFunction } from '@battis/lazy-firestore/predicates/QueryFunction';
+import { UsersAdapterImplementation } from './Users.js';
 
-type AccountsAdapterTemplate = {
+type AccountsAdapterImplementation = {
   linkAccount: NonNullable<Adapter['linkAccount']>;
   getAccount: NonNullable<Adapter['getAccount']>;
   getUserByAccount: NonNullable<Adapter['getUserByAccount']>;
   unlinkAccount: NonNullable<Adapter['unlinkAccount']>;
 };
 
-interface Options extends CollectionOptions {
+interface AccountsOptions extends CollectionOptions {
   password?: string;
   salt?: string;
 }
 
+interface AdapterOptions extends AccountsOptions {
+  users: UsersAdapterImplementation;
+}
+
 export class Accounts extends Collection<AdapterAccount> {
   public static readonly DEFAULT = { path: 'accounts' };
-  public constructor(
-    {
-      path = Accounts.DEFAULT.path,
-      password,
-      salt,
-      converter,
-      ...options
-    }: Options = Accounts.DEFAULT
-  ) {
+  public constructor({
+    path = Accounts.DEFAULT.path,
+    password,
+    salt,
+    converter,
+    ...options
+  }: AccountsOptions) {
     super({
       path,
       ...options,
@@ -44,9 +46,11 @@ export class Accounts extends Collection<AdapterAccount> {
   }
 }
 
-export function AccountsAdapter(
-  { path = Accounts.DEFAULT.path, ...options }: Options = Accounts.DEFAULT
-) {
+export function AccountsAdapter({
+  path = Accounts.DEFAULT.path,
+  users,
+  ...options
+}: AdapterOptions) {
   const accounts = new Accounts({ path, ...options });
 
   async function getAccount(
@@ -83,7 +87,7 @@ export function AccountsAdapter(
     >): Promise<AdapterUser | null> => {
       const account = await getAccount(providerAccountId, provider);
       if (account) {
-        return (await users().read({ id: account.userId, strict: false })).data;
+        return await users.getUser(account.userId);
       }
       return null;
     },
@@ -96,15 +100,17 @@ export function AccountsAdapter(
           strict: false
         })
       ).data ?? undefined
-  } satisfies AccountsAdapterTemplate;
+  } satisfies AccountsAdapterImplementation;
 }
 
 function identify({
   provider,
   providerAccountId
-}: Pick<AdapterAccount, 'provider' | 'providerAccountId'>) {
+}: Pick<AdapterAccount, 'provider' | 'providerAccountId'>): {
+  query: QueryFunction<AdapterAccount>;
+} {
   return {
-    query: (ref: CollectionReference<AdapterAccount>) =>
+    query: (ref) =>
       ref
         .where('provider', '==', provider)
         .where('providerAccountId', '==', providerAccountId)

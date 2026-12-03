@@ -2,7 +2,7 @@ import { Adapter, AdapterAuthenticator } from '@auth/core/adapters';
 import { Collection, CollectionOptions } from '@battis/lazy-firestore';
 import { DateConverter } from '@battis/lazy-firestore/converters/Date';
 
-type AuthenticatorsAdapterTemplate = {
+type AuthenticatorsAdapterImplementation = {
   createAuthenticator: NonNullable<Adapter['createAuthenticator']>;
   getAuthenticator: NonNullable<Adapter['getAuthenticator']>;
   listAuthenticatorsByUserId: NonNullable<
@@ -13,7 +13,7 @@ type AuthenticatorsAdapterTemplate = {
   >;
 };
 
-class Authenticators extends Collection<AdapterAuthenticator> {
+export class Authenticators extends Collection<AdapterAuthenticator> {
   public static readonly DEFAULT = { path: 'authenticators' };
 
   public constructor(options: CollectionOptions) {
@@ -65,5 +65,5 @@ export function AuthenticatorsAdapter(
           strict: true
         })
       ).data
-  } satisfies AuthenticatorsAdapterTemplate;
+  } satisfies AuthenticatorsAdapterImplementation;
 }

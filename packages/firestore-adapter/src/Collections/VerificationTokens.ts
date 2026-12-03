@@ -1,9 +1,9 @@
 import { Adapter, VerificationToken } from '@auth/core/adapters';
 import { Collection, CollectionOptions } from '@battis/lazy-firestore';
 import { DateConverter } from '@battis/lazy-firestore/converters/Date';
-import { CollectionReference } from '@google-cloud/firestore';
+import { QueryFunction } from '@battis/lazy-firestore/predicates/QueryFunction';
 
-type VerificationTokensAdapterTemplate = {
+type VerificationTokensAdapterImplementation = {
   createVerificationToken: NonNullable<Adapter['createVerificationToken']>;
   useVerificationToken: NonNullable<Adapter['useVerificationToken']>;
 };
@@ -38,15 +38,17 @@ export function VerificationTokensAdapter(
       token: Pick<VerificationToken, 'identifier' | 'token'>
     ): Promise<VerificationToken | null> =>
       (await tokens.delete({ ...identify(token), strict: false })).data
-  } satisfies VerificationTokensAdapterTemplate;
+  } satisfies VerificationTokensAdapterImplementation;
 }
 
 function identify({
   identifier,
   token
-}: Pick<VerificationToken, 'identifier' | 'token'>) {
+}: Pick<VerificationToken, 'identifier' | 'token'>): {
+  query: QueryFunction<VerificationToken>;
+} {
   return {
-    query: (ref: CollectionReference<VerificationToken>) =>
+    query: (ref) =>
       ref.where('identifier', '==', identifier).where('token', '==', token)
   };
 }

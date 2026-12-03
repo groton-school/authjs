@@ -1,9 +1,11 @@
 import path from 'node:path';
 import { Adapter } from '@auth/core/adapters';
 import { CollectionOptions } from '@battis/lazy-firestore';
-import { Firestore } from '@google-cloud/firestore';
 import { Accounts, AccountsAdapter } from './Collections/Accounts.js';
-import { AuthenticatorsAdapter } from './Collections/Authenticators.js';
+import {
+  Authenticators,
+  AuthenticatorsAdapter
+} from './Collections/Authenticators.js';
 import { Sessions, SessionsAdapter } from './Collections/Sessions.js';
 import { Users, UsersAdapter } from './Collections/Users.js';
 import {
@@ -22,57 +24,58 @@ interface Options extends Omit<CollectionOptions, 'path'> {
   salt?: string;
 }
 
+const DEFAULT = {
+  basePath: '.',
+  usersPath: Users.DEFAULT.path,
+  accountsPath: Accounts.DEFAULT.path,
+  sessionsPath: Sessions.DEFAULT.path,
+  verificationTokensPath: VerificationTokens.DEFAULT.path,
+  authenticatorsPath: Authenticators.DEFAULT.path
+};
+
 export function FirestoreAdapter({
   db,
   databaseId,
-  basePath = '.',
-  usersPath,
-  accountsPath,
+  firestore,
   password,
   salt,
-  sessionsPath,
-  verificationTokensPath,
-  authenticatorsPath,
-  firestore
-}: Options = {}): Adapter {
-  db = db || new Firestore({ databaseId, ...firestore });
+  basePath = DEFAULT.basePath,
+  usersPath = DEFAULT.usersPath,
+  accountsPath = DEFAULT.accountsPath,
+  sessionsPath = DEFAULT.sessionsPath,
+  verificationTokensPath = DEFAULT.verificationTokensPath,
+  authenticatorsPath = DEFAULT.authenticatorsPath
+}: Options = DEFAULT): Adapter {
+  const users = UsersAdapter({
+    db,
+    databaseId,
+    firestore,
+    path: path.join(/*turbopackIgnore: true*/ basePath, usersPath)
+  });
   return {
-    ...UsersAdapter({
-      db,
-      path: path.join(
-        /*turbopackIgnore: true*/ basePath,
-        usersPath || Users.DEFAULT.path
-      )
-    }),
+    ...{ ...users, db: undefined },
     ...AccountsAdapter({
-      db,
-      path: path.join(
-        /*turbopackIgnore: true*/ basePath,
-        accountsPath || Accounts.DEFAULT.path
-      ),
+      db: users.db,
+      path: path.join(/*turbopackIgnore: true*/ basePath, accountsPath),
+      users,
       password,
       salt
     }),
     ...SessionsAdapter({
-      db,
-      path: path.join(
-        /*turbopackIgnore: true*/ basePath,
-        sessionsPath || Sessions.DEFAULT.path
-      )
+      db: users.db,
+      path: path.join(/*turbopackIgnore: true*/ basePath, sessionsPath),
+      users
     }),
     ...VerificationTokensAdapter({
-      db,
+      db: users.db,
       path: path.join(
         /*turbopackIgnore: true*/ basePath,
-        verificationTokensPath || VerificationTokens.DEFAULT.path
+        verificationTokensPath
       )
     }),
     ...AuthenticatorsAdapter({
-      db,
-      path: path.join(
-        /*turbopackIgnore: true*/ basePath,
-        authenticatorsPath || Accounts.DEFAULT.path
-      )
+      db: users.db,
+      path: path.join(/*turbopackIgnore: true*/ basePath, authenticatorsPath)
     })
   };
 }
