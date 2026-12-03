@@ -21,11 +21,11 @@
     "release": "run-s release:*",
     "release:build": "lerna run --concurrency 1 release",
     "release:git": "git push --follow-tags",
-    "release:login": "pnpm require-pnpm-auth groton-it",
+    "release:login": "require-pnpm-auth groton-it",
     "release:publish": "pnpm publish -r --access public"
   },
   "devDependencies": {
-    "@battis/commit": "^0.0.11",
+    "@battis/commit": "^0.0.12",
     "@battis/eslint": "^3.0.9",
     "@battis/monorepo": "^1.1.0",
     "@battis/prettier": "^2.0.11",
