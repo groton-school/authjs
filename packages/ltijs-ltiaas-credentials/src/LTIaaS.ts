@@ -3,7 +3,7 @@ import { Adapter, AdapterAccount } from '@auth/core/adapters';
 import Credentials from '@auth/core/providers/credentials';
 import { AdapterError } from './Errors/AdapterError.js';
 import { ClaimError } from './Errors/ClaimError.js';
-import { consumeClaims } from './InMemoryClaimStorage.js';
+import { consumeKey } from './OutOfBandClaimStorage.js';
 
 interface Options {
   id?: string;
@@ -19,15 +19,19 @@ export function LTIaaS({
   return Credentials({
     id,
     name,
+    /**
+     * Credentials _must_ be passed out-of-band to prevent spurious signins --
+     * they will _not_ be accepted through the sign-in form.
+     */
     credentials: {},
 
     async authorize(credentials) {
       if ('key' in credentials && typeof credentials.key === 'string') {
-        const claims = consumeClaims(credentials.key);
+        const claims = consumeKey(credentials.key);
         let user;
         let needAccountLinking = false;
         let needUserCreation = false;
-        if (claims?.iss && claims?.sub) {
+        if (claims) {
           const providerAccountId = `${claims.iss}|${claims.sub}`;
           if (adapter.getAccount) {
             let account = await adapter.getAccount(providerAccountId, id);
@@ -82,12 +86,7 @@ export function LTIaaS({
           }
           return user ?? null;
         } else {
-          if (!claims?.iss) {
-            throw new ClaimError('iss');
-          }
-          if (!claims.sub) {
-            throw new ClaimError('sub');
-          }
+          throw new Error('launch not available');
         }
       }
       return null;
