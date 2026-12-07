@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@battis/lazy-firestore": "catalog:prod",
-    "@groton/ltijs-ltiaas": "^1.0.0",
+    "@groton/ltijs-ltiaas": "^1.0.1",
     "ltijs": "^7.0.7"
   },
   "devDependencies": {
