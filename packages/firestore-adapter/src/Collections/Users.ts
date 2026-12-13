@@ -12,21 +12,33 @@ export type UsersAdapterImplementation = {
 
 export class Users extends Collection<AdapterUser> {
   public static readonly DEFAULT = { path: 'users' };
-  public constructor(options: CollectionOptions) {
+  public constructor({
+    converter = [],
+    ...options
+  }: CollectionOptions<AdapterUser>) {
     super({
       ...options,
-      converter: {
-        emailVerified: {
-          deflate: (value: Date | null) => (value ? value.toISOString() : null),
-          inflate: (value: string | null) => (value ? new Date(value) : null)
-        }
-      }
+      converter: [
+        ...converter,
+        [
+          'emailVerified',
+          {
+            serialize: (value: Date | null) =>
+              value ? value.toISOString() : null,
+            deserialize: (value: string | null) =>
+              value ? new Date(value) : null
+          }
+        ]
+      ]
     });
   }
 }
 
 export function UsersAdapter(
-  { path = Users.DEFAULT.path, ...options }: CollectionOptions = Users.DEFAULT
+  {
+    path = Users.DEFAULT.path,
+    ...options
+  }: CollectionOptions<AdapterUser> = Users.DEFAULT
 ) {
   const users = new Users({ path, ...options });
   return {

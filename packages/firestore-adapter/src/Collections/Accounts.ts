@@ -1,6 +1,7 @@
 import { Adapter, AdapterAccount, AdapterUser } from '@auth/core/adapters';
 import { Collection, CollectionOptions } from '@battis/lazy-firestore';
 import { EncryptedString } from '@battis/lazy-firestore/converters/EncryptedString';
+import { FirestoreDataConverter } from '@battis/lazy-firestore/converters/index';
 import { requireUnique } from '@battis/lazy-firestore/directives/requireUnique';
 import { QueryFunction } from '@battis/lazy-firestore/predicates/QueryFunction';
 import { UsersAdapterImplementation } from './Users.js';
@@ -12,7 +13,7 @@ type AccountsAdapterImplementation = {
   unlinkAccount: NonNullable<Adapter['unlinkAccount']>;
 };
 
-interface AccountsOptions extends CollectionOptions {
+interface AccountsOptions extends CollectionOptions<AdapterAccount> {
   password?: string;
   salt?: string;
 }
@@ -24,31 +25,31 @@ interface AdapterOptions extends AccountsOptions {
 export class Accounts extends Collection<AdapterAccount> {
   public static readonly DEFAULT = { path: 'accounts' };
   public constructor({
-    path = Accounts.DEFAULT.path,
+    path,
     password,
     salt,
-    converter,
+    converter = [],
     ...options
   }: AccountsOptions) {
     super({
       path,
       ...options,
-      converter: {
+      converter: [
         ...converter,
-        ...(password && salt
-          ? {
-              access_token: EncryptedString({ password, salt }),
-              refresh_token: EncryptedString({ password, salt })
-            }
-          : {})
-      }
+        ...((password && salt
+          ? [
+              ['access_token', EncryptedString({ password, salt })],
+              ['refresh_token', EncryptedString({ password, salt })]
+            ]
+          : []) as FirestoreDataConverter.Specification<AdapterAccount>)
+      ]
     });
   }
 }
 
 export function AccountsAdapter({
-  path = Accounts.DEFAULT.path,
   users,
+  path = Accounts.DEFAULT.path,
   ...options
 }: AdapterOptions) {
   const accounts = new Accounts({ path, ...options });

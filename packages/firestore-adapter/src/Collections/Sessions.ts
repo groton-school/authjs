@@ -10,23 +10,28 @@ type SessionsAdapterImplementation = {
   deleteSession: NonNullable<Adapter['deleteSession']>;
 };
 
-interface Options extends CollectionOptions {
+interface Options extends CollectionOptions<AdapterSession> {
   users: UsersAdapterImplementation;
 }
 
 export class Sessions extends Collection<AdapterSession> {
   public static readonly DEFAULT = { path: 'sessions' };
-  public constructor(options: CollectionOptions) {
+  public constructor(
+    {
+      converter = [],
+      ...options
+    }: CollectionOptions<AdapterSession> = Sessions.DEFAULT
+  ) {
     super({
       ...options,
-      converter: { expires: DateConverter }
+      converter: [...converter, ['expires', DateConverter]]
     });
   }
 }
 
 export function SessionsAdapter({
-  path = Sessions.DEFAULT.path,
   users,
+  path = Sessions.DEFAULT.path,
   ...options
 }: Options) {
   const sessions = new Sessions({ path, ...options });

@@ -1,6 +1,5 @@
 import { Adapter, AdapterAuthenticator } from '@auth/core/adapters';
 import { Collection, CollectionOptions } from '@battis/lazy-firestore';
-import { DateConverter } from '@battis/lazy-firestore/converters/Date';
 
 type AuthenticatorsAdapterImplementation = {
   createAuthenticator: NonNullable<Adapter['createAuthenticator']>;
@@ -15,22 +14,15 @@ type AuthenticatorsAdapterImplementation = {
 
 export class Authenticators extends Collection<AdapterAuthenticator> {
   public static readonly DEFAULT = { path: 'authenticators' };
-
-  public constructor(options: CollectionOptions) {
-    super({ ...options, converter: { expires: DateConverter } });
-  }
 }
 
 export function AuthenticatorsAdapter(
   {
     path = Authenticators.DEFAULT.path,
     ...options
-  }: CollectionOptions = Authenticators.DEFAULT
+  }: CollectionOptions<AdapterAuthenticator> = Authenticators.DEFAULT
 ) {
-  const authenticators = new Authenticators({
-    path,
-    ...options
-  });
+  const authenticators = new Authenticators({ path, ...options });
   return {
     createAuthenticator: async (
       authenticator: AdapterAuthenticator

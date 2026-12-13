@@ -11,8 +11,18 @@ type VerificationTokensAdapterImplementation = {
 export class VerificationTokens extends Collection<VerificationToken> {
   public static readonly DEFAULT = { path: 'verificationTokens' };
 
-  public constructor(options: CollectionOptions) {
-    super({ ...options, converter: { expires: DateConverter } });
+  public constructor(
+    {
+      path = VerificationTokens.DEFAULT.path,
+      converter = [],
+      ...options
+    }: CollectionOptions<VerificationToken> = VerificationTokens.DEFAULT
+  ) {
+    super({
+      path,
+      ...options,
+      converter: [...converter, ['expires', DateConverter]]
+    });
   }
 }
 
@@ -20,7 +30,7 @@ export function VerificationTokensAdapter(
   {
     path = VerificationTokens.DEFAULT.path,
     ...options
-  }: CollectionOptions = VerificationTokens.DEFAULT
+  }: CollectionOptions<VerificationToken> = VerificationTokens.DEFAULT
 ) {
   const tokens = new VerificationTokens({ path, ...options });
   return {
