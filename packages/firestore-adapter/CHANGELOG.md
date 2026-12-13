@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.4](https://github.com/groton-school/authjs/compare/firestore-adapter/1.1.3...firestore-adapter/1.1.4) (2026-12-13)
+
+### Bug Fixes
+
+* bump to @battis/lazy-firestore@1.4.0 (support patch updates) ([07b90b2](https://github.com/groton-school/authjs/commit/07b90b26ed789247bf056ff7640f9870784f7bde))
 ## [1.1.3](https://github.com/groton-school/authjs/compare/firestore-adapter/1.1.2...firestore-adapter/1.1.3) (2026-12-07)
 
 ### Bug fixes
