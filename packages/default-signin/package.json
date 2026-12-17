@@ -8,6 +8,7 @@
     "url": "https://github.com/groton-school/authjs.git",
     "directory": "packages/default-signin"
   },
+  "license": "GPL-3.0-only",
   "author": {
     "name": "Seth Battis",
     "email": "sbattis@groton.org"
