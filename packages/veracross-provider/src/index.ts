@@ -1,8 +1,10 @@
 import type { OAuthConfig, OAuthUserConfig } from '@auth/core/providers';
+import { DefaultSession } from '@auth/core/types';
 import type { Authorization } from '@groton/veracross-api';
 import { capitalCase, constantCase } from 'change-case';
 
 export type Profile = Authorization.OAuth.Userinfo.UserInfo;
+export type VeracrossSession = { user: Profile & DefaultSession['user'] };
 
 export default function Veracross<
   P extends Authorization.OAuth.Userinfo.UserInfo
