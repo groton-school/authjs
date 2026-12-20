@@ -1,6 +1,6 @@
 {
   "name": "@groton/authjs-veracross-provider",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "next-auth/Auth.js Provider for Veracross SSO",
   "homepage": "https://github.com/groton-school/authjs/tree/main/packages/veracross-provider#readme",
   "repository": {
