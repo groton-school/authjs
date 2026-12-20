@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.2.0](https://github.com/groton-school/authjs/compare/firestore-adapter/1.1.4...firestore-adapter/1.2.0) (2026-12-20)
+
+### Features
+
+* fall back to `AUTH_ENCRYPT_PASSWORD` and `AUTH_ENCRYPT_SALT` environment variables ([a75b654](https://github.com/groton-school/authjs/commit/a75b65406706add5089da56ff0ace1da016a21a7))
 ## [1.1.4](https://github.com/groton-school/authjs/compare/firestore-adapter/1.1.3...firestore-adapter/1.1.4) (2026-12-13)
 
 ### Bug Fixes

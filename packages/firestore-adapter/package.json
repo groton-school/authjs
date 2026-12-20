@@ -1,6 +1,6 @@
 {
   "name": "@groton/authjs-firestore-adapter",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "A non-Firebase Firestore adapter for Auth.js with atomic operations",
   "homepage": "https://github.com/groton-school/authjs/tree/main/packages/firestore-adapter#readme",
   "repository": {
