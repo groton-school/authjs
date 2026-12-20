@@ -1,0 +1,32 @@
+{
+  "name": "@groton/authjs-partitioned-session",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "run-s build:*",
+    "build:clean": "del ./dist",
+    "build:scripts": "tsc",
+    "release": "commit-and-tag-version --noBumpWhenEmptyChanges",
+    "prepack": "run-s build"
+  },
+  "devDependencies": {
+    "@battis/workspace": "catalog:dev",
+    "@tsconfig/node-lts": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "del-cli": "catalog:dev",
+    "npm-run-all": "catalog:dev",
+    "typescript": "catalog:dev"
+  },
+  "peerDependencies": {
+    "@auth/core": "catalog:prod",
+    "next": "catalog:prod",
+    "next-auth": "catalog:prod"
+  }
+}

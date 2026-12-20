@@ -334,6 +334,65 @@ importers:
         specifier: catalog:dev
         version: 7.0.2
 
+  packages/partitioned-session:
+    dependencies:
+      '@auth/core':
+        specifier: catalog:prod
+        version: 0.41.3
+      next:
+        specifier: catalog:prod
+        version: 16.5.2(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next-auth:
+        specifier: catalog:prod
+        version: 5.0.0-beta.32(next@16.5.2(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@battis/workspace':
+        specifier: catalog:dev
+        version: 0.0.12(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@types/node@24.19.5)(commit-and-tag-version@13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5))(supports-color@10.2.2)(typescript@7.0.2)
+      '@tsconfig/node-lts':
+        specifier: catalog:dev
+        version: 24.0.1
+      '@types/node':
+        specifier: catalog:dev
+        version: 24.19.5
+      del-cli:
+        specifier: catalog:dev
+        version: 8.0.1
+      npm-run-all:
+        specifier: catalog:dev
+        version: 4.1.5
+      typescript:
+        specifier: catalog:dev
+        version: 7.0.2
+
+  packages/partitioned-session-cookiejar-firestore:
+    dependencies:
+      '@battis/lazy-firestore':
+        specifier: catalog:prod
+        version: 1.4.0(@google-cloud/firestore@9.4.1(supports-color@10.2.2))
+      '@groton/authjs-partitioned-session':
+        specifier: 'workspace:'
+        version: link:../partitioned-session
+    devDependencies:
+      '@battis/workspace':
+        specifier: catalog:dev
+        version: 0.0.12(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6))(@qui-cli/root@3.1.3(@qui-cli/plugin@4.2.1(@qui-cli/colors@3.2.6)))(@types/node@24.19.5)(commit-and-tag-version@13.1.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5))(supports-color@10.2.2)(typescript@7.0.2)
+      '@tsconfig/node-lts':
+        specifier: catalog:dev
+        version: 24.0.1
+      '@types/node':
+        specifier: catalog:dev
+        version: 24.19.5
+      del-cli:
+        specifier: catalog:dev
+        version: 8.0.1
+      npm-run-all:
+        specifier: catalog:dev
+        version: 4.1.5
+      typescript:
+        specifier: catalog:dev
+        version: 7.0.2
+
   packages/veracross-provider:
     dependencies:
       '@auth/core':
