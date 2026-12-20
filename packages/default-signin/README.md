@@ -2,6 +2,9 @@
 
 Transparently direct users to a default Auth.js provider
 
+[![npm version](https://badge.fury.io/js/@groton%2Fauthjs-default-signin.svg)](https://npmjs.com/package/@groton/authjs-default-signin)
+[![Module type: ESM](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://nodejs.org/api/esm.html)
+
 ## Install
 
 ```bash
@@ -12,7 +15,7 @@ pnpm install next-auth@beta @groton/authjs-default-signin
 
 ## Use
 
-###### `app/path/to/endpoint/route.ts`
+### `app/path/to/endpoint/route.ts`
 
 ```ts
 import { signIn } from '@/auth';
@@ -22,7 +25,7 @@ import { handlers } from '@groton/authjs-default-signin';
 export const { GET } = handlers({ signIn, providerId: '<provider-id>' });
 ```
 
-###### `proxy.ts`
+### `proxy.ts`
 
 ```ts
 import { auth } from '@/auth';
