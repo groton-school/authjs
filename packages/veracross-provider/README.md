@@ -2,6 +2,9 @@
 
 next-auth/Auth.js Provider for Veracross SSO
 
+[![npm version](https://badge.fury.io/js/@groton%2Fauthjs-veracross-provider.svg)](https://npmjs.com/package/@groton/authjs-veracross-provider)
+[![Module type: ESM](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://nodejs.org/api/esm.html)
+
 ## Install
 
 ```bash
@@ -70,9 +73,23 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 | `style.logo`                 | URL of Veracross logo | URL of a logo image to use on the sign in page                                                                                                                                                                                                                                                                |
 | `authorization.params.scope` | `"openid"`            | The scopes to request when signing in as the user. `openid` and `sso` will not require user approval, all others will require interactive approval by the user.                                                                                                                                               |
 
+### Extending the session
+
+To access all available properties of the user profile in a type-safe manner, insert the module declaration below into `auth.ts`.
+
+```ts
+import { User } from '@groton/authjs-veracross-provider';
+
+declare module 'next-auth' {
+  interface Session {
+    user: User;
+  }
+}
+```
+
 ## Use
 
-###### `/auth.ts`
+### `/auth.ts`
 
 ```ts
 import Veracross from '@groton/authjs-veracross-provider';
@@ -83,7 +100,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 });
 ```
 
-###### `app/path/to/auth/[...nextauth]/route.ts`
+### `app/path/to/auth/[...nextauth]/route.ts`
 
 ```ts
 import { handlers } from '@/auth';
@@ -91,7 +108,7 @@ import { handlers } from '@/auth';
 export const { GET, POST } = handlers;
 ```
 
-###### `app/path/to/authenticated/area/layout.tsx`
+### `app/path/to/authenticated/area/layout.tsx`
 
 One approach to securing an entire hierarchy with next-auth.
 
