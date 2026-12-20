@@ -302,6 +302,9 @@ importers:
       '@battis/lazy-firestore':
         specifier: catalog:prod
         version: 1.4.0(@google-cloud/firestore@9.4.1(supports-color@10.2.2))
+      '@groton/authjs-partitioned-session':
+        specifier: workspace:*
+        version: link:../partitioned-session
       '@groton/ltijs-ltiaas':
         specifier: ^1.0.1
         version: 1.0.1(ltijs@7.0.7(socks@2.8.11)(supports-color@10.2.2))

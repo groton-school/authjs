@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@battis/lazy-firestore": "catalog:prod",
+    "@groton/authjs-partitioned-session": "workspace:*",
     "@groton/ltijs-ltiaas": "^1.0.1",
     "ltijs": "^7.0.7"
   },
