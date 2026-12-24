@@ -17,7 +17,7 @@ minimumReleaseAgeExclude:
 catalogs:
   prod:
     '@auth/core': ^0.41.3
-    '@battis/lazy-firestore': ^1.4.0
+    '@battis/lazy-firestore': ^1.6.0
     next-auth: ^5.0.0-beta.32
     next: ^16.4.6
   dev:
@@ -26,4 +26,8 @@ catalogs:
     '@types/node': ^24.19.5
     del-cli: ^8.0.1
     npm-run-all: ^4.1.5
-    typescript: ^7.0.2
+    typescript: ^7.1.2
+  peers:
+    '@auth/core': ^0.41.x
+    next: 16.x
+    next-auth: ^5.0.0-beta.32

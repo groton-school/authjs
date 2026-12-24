@@ -36,8 +36,8 @@
     "typescript": "catalog:dev"
   },
   "peerDependencies": {
-    "@auth/core": "catalog:prod",
-    "next": "catalog:prod",
-    "next-auth": "catalog:prod"
+    "@auth/core": "catalog:peers",
+    "next": "catalog:peers",
+    "next-auth": "catalog:peers"
   }
 }

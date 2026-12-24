@@ -32,7 +32,7 @@
     "typescript": "catalog:dev"
   },
   "peerDependencies": {
-    "next": "catalog:prod",
-    "next-auth": "catalog:prod"
+    "next": "catalog:peers",
+    "next-auth": "catalog:peers"
   }
 }

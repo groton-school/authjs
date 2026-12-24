@@ -35,6 +35,6 @@
     "typescript": "catalog:dev"
   },
   "peerDependencies": {
-    "@auth/core": "catalog:prod"
+    "@auth/core": "catalog:peers"
   }
 }

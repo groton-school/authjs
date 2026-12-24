@@ -28,8 +28,7 @@
     "prepack": "run-s build"
   },
   "dependencies": {
-    "@battis/lazy-firestore": "catalog:prod",
-    "@groton/authjs-partitioned-session": "workspace:"
+    "@battis/lazy-firestore": "catalog:prod"
   },
   "devDependencies": {
     "@battis/workspace": "catalog:dev",
@@ -38,5 +37,8 @@
     "del-cli": "catalog:dev",
     "npm-run-all": "catalog:dev",
     "typescript": "catalog:dev"
+  },
+  "peerDependencies": {
+    "@groton/authjs-partitioned-session": "workspace:^"
   }
 }
